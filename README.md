@@ -1,8 +1,8 @@
 # ESG Olgunluk Analizi ve Yapay Zeka Platformu (GO-153)
 
-MVP ilk dilim — LCW / Metin Benk. Manuel Excel + prompt kopyalama sürecini ürüne gömer; chatbot-benzeri tek akışla skor özeti, heat map, Sources ve Excel export sunar.
+İş birimi **görsel prototip** (varsayılan `/`) + MVP laboratuvarı (`/mvp`). Prototip canlı LLM/DB/e-posta/PDF üretmez; H&M FINAL fixture ile tıklanabilir akış gösterir.
 
-## Hızlı başlangıç
+## Hızlı başlangıç (görsel demo)
 
 ```bash
 npm install
@@ -11,22 +11,33 @@ npm run dev
 
 Tarayıcı: **[https://localhost:3000](https://localhost:3000)** (varsayılan `dev` HTTPS — şirket HTTP engeli için).
 
-İlk açılışta self-signed sertifika uyarısı çıkabilir → **Advanced / devam et** ile kabul edin. HTTP gerekirse: `npm run dev:http`.
+İlk açılışta self-signed sertifika uyarısı çıkabilir → **Advanced / devam et** ile kabul edin. HTTP gerekirse: `npm run dev:http` → `http://localhost:3000`.
 
-İsteğe bağlı AI:
+- **/** — görsel prototip (landing → yükle → simüle analiz → skor / heat map / Sources / mock PDF & e-posta)
+- **/mvp** — fonksiyonel MVP akışı (API + fixture / heuristic / AI)
+
+İsteğe bağlı AI (yalnızca `/mvp`):
 
 ```bash
 cp .env.example .env.local
 # OPENAI_API_KEY=...
 ```
 
-## Akış
+## Görsel prototip akışı
+
+1. Ana ekran (ESRS / ESG olgunluk)
+2. Firma + rapor seçimi
+3. Simüle “analiz ediliyor” durumu
+4. Sonuç: **51.2 / Established**, topic skorları, PAMT P20/A30/M30/T20, heat map, Sources
+5. **PDF rapor indir** / **E-posta bildirimi** → mock toast + modal (Q4 hedef)
+
+## MVP laboratuvarı (`/mvp`) akışı
 
 1. Firma adı
 2. PDF(ler) + opsiyonel serbest metin
 3. Mod: **Demo Fixture (H&M FINAL)** · Heuristic stub · AI
 4. **Analiz** veya **Analiz + Heat Map**
-5. ESRS Olgunluk Özeti (genel + topic + PAMT) · Sources · Excel indir
+5. ESRS Olgunluk Özeti · Sources · Excel indir
 
 ## Gömülü model
 

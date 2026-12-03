@@ -1,5 +1,5 @@
-import { AnalysisFlow } from "@/components/AnalysisFlow";
+import { DemoPrototype } from "@/components/DemoPrototype";
 
 export default function HomePage() {
-  return <AnalysisFlow />;
+  return <DemoPrototype />;
 }
