@@ -9,7 +9,7 @@
   --fog: #e8eef1;
   --panel: #f5f8fa;
   --ink: #0b1a22;
-  --muted: #5c6f7a;
+  --muted: #2f414d; /* darker for readable body on fog/panel */
   --amber: #d4a017;
   /* legacy MVP tokens (mapped to cool palette) */
   --spruce: #0c4a4e;
@@ -17,7 +17,7 @@
   --sand: #dce4e8;
   --mist: #eef3f5;
   --clay: #c45d4a;
-  --slate: #5c6f7a;
+  --slate: #2f414d;
 }
 
 html,
@@ -39,10 +39,11 @@ body {
 }
 
 .demo-hero-plane {
+  /* Full-bleed dark field so light brand copy never sits on fog gray */
   background:
-    linear-gradient(180deg, rgba(7, 18, 28, 0.15) 0%, transparent 28%),
-    linear-gradient(105deg, #07121c 0%, #0c3540 42%, #0a5a58 78%, #147a72 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+    linear-gradient(180deg, rgba(7, 18, 28, 0.35) 0%, transparent 32%),
+    linear-gradient(105deg, #07121c 0%, #0c3540 42%, #0a5a58 78%, #0e6860 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
 }
 
 .demo-hero-plane::after {

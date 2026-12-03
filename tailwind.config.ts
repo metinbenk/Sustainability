@@ -11,7 +11,7 @@ const config: Config = {
         fog: "#e8eef1",
         panel: "#f5f8fa",
         ink: "#0b1a22",
-        muted: "#5c6f7a",
+        muted: "#2f414d",
         amber: "#d4a017",
         // legacy MVP aliases
         spruce: "#0c4a4e",
@@ -19,7 +19,7 @@ const config: Config = {
         sand: "#dce4e8",
         mist: "#eef3f5",
         clay: "#c45d4a",
-        slate: "#5c6f7a",
+        slate: "#2f414d",
       },
       fontFamily: {
         display: ["var(--font-display)", "ui-sans-serif", "sans-serif"],

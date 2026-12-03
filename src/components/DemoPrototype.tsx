@@ -207,50 +207,52 @@ export function DemoPrototype() {
     <div className="demo-shell relative min-h-screen overflow-x-hidden text-ink">
       <div className="pointer-events-none fixed inset-0 -z-10 demo-atmosphere" aria-hidden />
 
-      <div className="sticky top-0 z-40 border-b border-lagoon/20 bg-fog/90 px-4 py-2.5 backdrop-blur-md sm:px-6">
+      <div className="sticky top-0 z-40 border-b border-lagoon/20 bg-fog/95 px-4 py-2.5 backdrop-blur-md sm:px-6">
         <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-amber/15 px-2 py-1 font-semibold text-lagoon">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-amber/20 px-2 py-1 font-semibold text-lagoon">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-aqua" />
             Prototip — görsel demo; canlı motor değil
           </span>
-          <span className="text-muted">GO-153 · TY-149336 · iş birimi sunumu</span>
+          <span className="font-medium text-ink/75">GO-153 · TY-149336 · iş birimi sunumu</span>
         </p>
       </div>
 
       {step === "landing" && (
-        <section className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-6xl flex-col justify-end px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
-          <div className="demo-hero-plane absolute inset-x-0 top-0 -z-10 h-[72vh] min-h-[420px]" />
-          <div className="animate-fade-up relative max-w-3xl">
-            <p className="font-display text-5xl font-semibold tracking-tight text-fog sm:text-7xl md:text-8xl">
-              ESRS
-            </p>
-            <h1 className="mt-1 font-display text-3xl font-medium leading-[1.05] text-fog/95 sm:text-5xl">
-              ESG olgunluk
-            </h1>
-            <p className="mt-5 max-w-xl text-base text-fog/80 sm:text-lg">
-              Tedarikçi ve iştirak raporlarından ölçülebilir ESRS olgunluk skoru — Policy, Action,
-              Metric, Target harmanı ile.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => openChat(false)}
-                className="animate-fade-up-delay rounded-md bg-aqua px-6 py-3 text-sm font-semibold text-abyss transition hover:bg-aqua/90"
-              >
-                Analize başla
-              </button>
-              <button
-                type="button"
-                onClick={() => openChat(true)}
-                className="rounded-md border border-fog/35 bg-fog/10 px-5 py-3 text-sm font-medium text-fog backdrop-blur transition hover:bg-fog/20"
-              >
-                H&M demo örneği
-              </button>
+        <section className="relative isolate min-h-[calc(100vh-3rem)] overflow-hidden">
+          <div className="demo-hero-plane absolute inset-0 -z-10 min-h-full" aria-hidden />
+          <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-6xl flex-col justify-end px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
+            <div className="animate-fade-up relative max-w-3xl">
+              <p className="font-display text-5xl font-semibold tracking-tight text-white sm:text-7xl md:text-8xl">
+                ESRS
+              </p>
+              <h1 className="mt-1 font-display text-3xl font-medium leading-[1.05] text-white sm:text-5xl">
+                ESG olgunluk
+              </h1>
+              <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-white/95 sm:text-xl">
+                Tedarikçi ve iştirak raporlarından ölçülebilir ESRS olgunluk skoru — Policy, Action,
+                Metric, Target harmanı ile.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => openChat(false)}
+                  className="animate-fade-up-delay rounded-md bg-aqua px-6 py-3.5 text-sm font-semibold text-abyss transition hover:bg-aqua/90 sm:text-base"
+                >
+                  Analize başla
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openChat(true)}
+                  className="rounded-md border border-white/55 bg-white/15 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25 sm:text-base"
+                >
+                  H&M demo örneği
+                </button>
+              </div>
             </div>
+            <p className="mt-10 max-w-2xl text-sm font-medium text-white/85 sm:text-base">
+              Marka yüzeyi · chatbot benzeri tek akış · Q4 hedef yetenekler görsel olarak
+            </p>
           </div>
-          <p className="mt-10 text-xs text-fog/55">
-            Marka yüzeyi · chatbot benzeri tek akış · Q4 hedef yetenekler görsel olarak
-          </p>
         </section>
       )}
 
@@ -259,14 +261,14 @@ export function DemoPrototype() {
           <button
             type="button"
             onClick={() => setStep("landing")}
-            className="mb-4 self-start text-sm text-muted transition hover:text-lagoon"
+            className="mb-4 self-start text-sm font-medium text-ink/80 transition hover:text-lagoon"
           >
             ← Ana ekran
           </button>
 
           <div className="animate-fade-up mb-4">
             <h2 className="font-display text-2xl text-ink sm:text-3xl">Analiz asistanı</h2>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1.5 text-base text-ink/80">
               Chatbot benzeri adım · firma adı → rapor yükleme · canlı parse yok
             </p>
           </div>
@@ -345,7 +347,7 @@ export function DemoPrototype() {
                       Örnek rapor kullan
                     </button>
                   </div>
-                  <p className="text-xs text-muted">
+                  <p className="text-sm text-ink/75">
                     Yükleme yalnızca UI — gerçek parse / LLM yok.
                   </p>
                 </div>
@@ -360,7 +362,7 @@ export function DemoPrototype() {
                   >
                     Analizi başlat
                   </button>
-                  <p className="text-xs text-muted">
+                  <p className="text-sm font-medium text-ink/80">
                     {companyName}
                     {filePicked ? ` · ${reportLabel}` : ""}
                   </p>
@@ -375,7 +377,9 @@ export function DemoPrototype() {
         <section className="mx-auto flex min-h-[70vh] max-w-lg flex-col justify-center px-4 py-16 sm:px-6">
           <div className="animate-fade-up text-center">
             <p className="font-display text-2xl text-ink sm:text-3xl">{companyName}</p>
-            <p className="mt-2 text-sm text-muted">ESRS olgunluk analizi simüle ediliyor…</p>
+            <p className="mt-2 text-base font-medium text-ink/80">
+              ESRS olgunluk analizi simüle ediliyor…
+            </p>
           </div>
           <div className="animate-fade-up-delay mt-10">
             <div className="h-2 overflow-hidden rounded-full bg-lagoon/15">
@@ -384,12 +388,12 @@ export function DemoPrototype() {
                 style={{ width: `${analyzePct}%` }}
               />
             </div>
-            <div className="mt-3 flex justify-between text-xs text-muted">
+            <div className="mt-3 flex justify-between text-sm font-medium text-ink/75">
               <span className="animate-pulse-soft">{analyzeLabel}</span>
               <span>{analyzePct}%</span>
             </div>
           </div>
-          <p className="mt-8 text-center text-xs text-muted">
+          <p className="mt-8 text-center text-sm font-medium text-ink/75">
             Canlı LLM / veritabanı çağrısı yok — görsel ilerleme durumu.
           </p>
         </section>
@@ -405,7 +409,7 @@ export function DemoPrototype() {
               <h2 className="mt-1 font-display text-3xl text-ink sm:text-4xl">
                 {result.companyName} — ESRS olgunluk
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-muted">
+              <p className="mt-2 max-w-xl text-base leading-relaxed text-ink/80">
                 Genel skor H&M FINAL workbook ile hizalı. PAMT ağırlıkları: Policy %20 · Action %30 ·
                 Metric %30 · Target %20.
               </p>
@@ -413,7 +417,7 @@ export function DemoPrototype() {
             <button
               type="button"
               onClick={resetDemo}
-              className="text-sm text-muted underline-offset-2 hover:text-lagoon hover:underline"
+              className="text-sm font-medium text-ink/75 underline-offset-2 hover:text-lagoon hover:underline"
             >
               Demo’yu başa al
             </button>
@@ -421,17 +425,23 @@ export function DemoPrototype() {
 
           <div className="animate-fade-up grid gap-4 sm:grid-cols-3">
             <div className="border-l-4 border-aqua bg-panel/90 px-4 py-4">
-              <div className="text-xs uppercase tracking-wide text-muted">Genel ESRS skoru</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-ink/70">
+                Genel ESRS skoru
+              </div>
               <div className="font-display text-4xl text-lagoon">{result.overall.score}</div>
             </div>
             <div className="border-l-4 border-amber bg-panel/90 px-4 py-4">
-              <div className="text-xs uppercase tracking-wide text-muted">Olgunluk seviyesi</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-ink/70">
+                Olgunluk seviyesi
+              </div>
               <div className="font-display text-3xl text-ink">{result.overall.level}</div>
             </div>
             <div className="border-l-4 border-lagoon/40 bg-panel/90 px-4 py-4">
-              <div className="text-xs uppercase tracking-wide text-muted">PAMT ipucu</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-ink/70">
+                PAMT ipucu
+              </div>
               <div className="mt-1 text-sm font-semibold text-ink">P20 · A30 · M30 · T20</div>
-              <div className="mt-1 text-xs text-muted">EcoVadis-esinli harman</div>
+              <div className="mt-1 text-sm text-ink/75">EcoVadis-esinli harman</div>
             </div>
           </div>
 
@@ -456,7 +466,7 @@ export function DemoPrototype() {
             >
               E-posta bildirimi
             </button>
-            <span className="self-center text-xs text-muted">
+            <span className="self-center text-sm font-medium text-ink/75">
               Q4 hedef yetenekler · mock / prototip
             </span>
           </div>
@@ -465,14 +475,14 @@ export function DemoPrototype() {
             <h3 className="mb-3 font-display text-xl text-ink">Konu skorları (E1–E5 · S1–S4 · G1)</h3>
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="border-b border-lagoon/20 text-muted">
-                  <th className="py-2 pr-2 font-medium">Konu</th>
-                  <th className="py-2 pr-2 font-medium">Ağırlıklı</th>
-                  <th className="py-2 pr-2 font-medium">Seviye</th>
-                  <th className="py-2 pr-2 font-medium">P</th>
-                  <th className="py-2 pr-2 font-medium">A</th>
-                  <th className="py-2 pr-2 font-medium">M</th>
-                  <th className="py-2 font-medium">T</th>
+                <tr className="border-b border-lagoon/20 text-ink/70">
+                  <th className="py-2 pr-2 font-semibold">Konu</th>
+                  <th className="py-2 pr-2 font-semibold">Ağırlıklı</th>
+                  <th className="py-2 pr-2 font-semibold">Seviye</th>
+                  <th className="py-2 pr-2 font-semibold">P</th>
+                  <th className="py-2 pr-2 font-semibold">A</th>
+                  <th className="py-2 pr-2 font-semibold">M</th>
+                  <th className="py-2 font-semibold">T</th>
                 </tr>
               </thead>
               <tbody>
@@ -480,7 +490,7 @@ export function DemoPrototype() {
                   <tr key={t.topic} className="border-b border-lagoon/10">
                     <td className="py-2.5 pr-2">
                       <span className="font-semibold">{t.topic}</span>
-                      <span className="ml-2 text-muted">{titleById[t.topic]}</span>
+                      <span className="ml-2 text-ink/75">{titleById[t.topic]}</span>
                     </td>
                     <td className="py-2.5 pr-2 font-medium">{t.weightedScore.toFixed(1)}</td>
                     <td className="py-2.5 pr-2">{t.maturityLevel}</td>
@@ -500,20 +510,20 @@ export function DemoPrototype() {
                 <h3 className="font-display text-xl text-ink">
                   {result.companyName} — ESRS olgunluk heat map
                 </h3>
-                <p className="text-sm text-muted">Konu × PAMT · 0–100 ölçeği</p>
+                <p className="text-base text-ink/80">Konu × PAMT · 0–100 ölçeği</p>
               </div>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-sm">
                 <thead>
                   <tr>
-                    <th className="border border-lagoon/15 bg-panel px-2 py-2 text-left font-medium">
+                    <th className="border border-lagoon/15 bg-panel px-2 py-2 text-left font-semibold text-ink">
                       Topic
                     </th>
                     {HEAT_COLS.map((c) => (
                       <th
                         key={c}
-                        className="border border-lagoon/15 bg-panel px-2 py-2 text-center font-medium"
+                        className="border border-lagoon/15 bg-panel px-2 py-2 text-center font-semibold text-ink"
                       >
                         {c}
                       </th>
@@ -523,8 +533,8 @@ export function DemoPrototype() {
                 <tbody>
                   {result.topics.map((t) => (
                     <tr key={t.topic}>
-                      <td className="border border-lagoon/15 px-2 py-2 font-medium">
-                        <span className="text-muted">
+                      <td className="border border-lagoon/15 px-2 py-2 font-medium text-ink">
+                        <span className="text-ink/70">
                           {t.topic.startsWith("E")
                             ? "ENV"
                             : t.topic.startsWith("S")
@@ -551,12 +561,12 @@ export function DemoPrototype() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-muted">Yeşil güçlü · Kırmızı zayıf</p>
+            <p className="mt-2 text-sm font-medium text-ink/75">Yeşil güçlü · Kırmızı zayıf</p>
           </div>
 
           <div className="mt-12 animate-fade-up-delay">
             <h3 className="font-display text-xl text-ink">Sources — kanıt izi</h3>
-            <p className="mb-4 text-sm text-muted">
+            <p className="mb-4 text-base text-ink/80">
               {result.sources.length} örnek kayıt (gerçekçi alıntılar; canlı motor değil)
             </p>
             <ul className="max-h-[480px] space-y-3 overflow-y-auto pr-1">
@@ -565,16 +575,16 @@ export function DemoPrototype() {
                   key={`${s.indicatorRef}-${i}`}
                   className="border-b border-lagoon/10 pb-3 text-sm last:border-0"
                 >
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                    <span className="font-medium text-lagoon">{s.sheetName}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-ink/70">
+                    <span className="font-semibold text-lagoon">{s.sheetName}</span>
                     <span>·</span>
                     <span>{s.indicatorRef || "—"}</span>
-                    <span className="ml-auto rounded bg-panel px-1.5 py-0.5">
+                    <span className="ml-auto rounded bg-panel px-1.5 py-0.5 font-medium text-ink">
                       {s.confidence || "—"}
                     </span>
                   </div>
-                  <p className="mt-1 text-ink/90">{s.infoSummary}</p>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-1 text-ink">{s.infoSummary}</p>
+                  <p className="mt-1 text-xs font-medium text-ink/70">
                     {s.documentName}
                     {s.pageOrUrl ? ` · ${s.pageOrUrl}` : ""}
                   </p>
@@ -584,14 +594,14 @@ export function DemoPrototype() {
           </div>
 
           {result.gapNote && (
-            <p className="mt-10 border-l-2 border-amber/60 bg-amber/5 px-4 py-3 text-sm text-ink/85">
+            <p className="mt-10 border-l-2 border-amber/60 bg-amber/5 px-4 py-3 text-base text-ink">
               {result.gapNote}
             </p>
           )}
 
-          <footer className="mt-14 border-t border-lagoon/15 pt-6 text-xs text-muted">
+          <footer className="mt-14 border-t border-lagoon/15 pt-6 text-sm text-ink/75">
             Prototip UI · canlı LLM / DB / e-posta / PDF binary yok. Fonksiyonel MVP laboratuvarı:{" "}
-            <a className="text-lagoon underline-offset-2 hover:underline" href="/mvp">
+            <a className="font-medium text-lagoon underline-offset-2 hover:underline" href="/mvp">
               /mvp
             </a>
           </footer>
@@ -638,7 +648,7 @@ export function DemoPrototype() {
             <h3 className="mt-2 font-display text-2xl text-ink">
               {modal === "pdf" ? "PDF rapor indir" : "E-posta bildirimi"}
             </h3>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-base leading-relaxed text-ink/80">
               {modal === "pdf"
                 ? "Bu düğme Q4’te PDF özet rapor indirmeyi temsil eder. Bu demoda dosya üretilmez."
                 : "Bu düğme Q4’te analiz tamamlanınca e-posta bildirimini temsil eder. Bu demoda e-posta gönderilmez."}
