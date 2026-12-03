@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ESRS_TOPICS, scoreHeatColor } from "@/lib/esrs/model";
 import { loadHmFinalFixture } from "@/lib/fixtures/hm-final";
 import type { TopicScore } from "@/lib/esrs/types";
 
-type Step = "landing" | "upload" | "analyzing" | "results";
+type Step = "landing" | "chat" | "analyzing" | "results";
+type ChatPhase = "ask-company" | "ask-report" | "ready";
 type ToastKind = "pdf" | "email" | null;
+
+type ChatMsg = {
+  id: string;
+  role: "assistant" | "user";
+  text: string;
+};
 
 const ANALYZE_STEPS = [
   "PDF metin çıkarma…",
@@ -15,6 +22,8 @@ const ANALYZE_STEPS = [
   "Sources kanıt izi derleme…",
   "Heat map ve özet hazırlanıyor…",
 ];
+
+const SAMPLE_REPORT = "HM Group Annual & Sustainability Report 2025.pdf";
 
 const HEAT_COLS = ["Skor", "Policy", "Action", "Metric", "Target"] as const;
 
@@ -35,22 +44,37 @@ function heatValue(t: TopicScore, col: (typeof HEAT_COLS)[number]): number {
 
 const titleById = Object.fromEntries(ESRS_TOPICS.map((t) => [t.id, t.title]));
 
+function uid() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export function DemoPrototype() {
   const [step, setStep] = useState<Step>("landing");
-  const [companyName, setCompanyName] = useState("H&M");
-  const [reportLabel, setReportLabel] = useState(
-    "HM Group Annual & Sustainability Report 2025.pdf",
-  );
+  const [chatPhase, setChatPhase] = useState<ChatPhase>("ask-company");
+  const [messages, setMessages] = useState<ChatMsg[]>([]);
+  const [companyName, setCompanyName] = useState("");
+  const [companyDraft, setCompanyDraft] = useState("");
+  const [reportLabel, setReportLabel] = useState("");
   const [filePicked, setFilePicked] = useState(false);
   const [analyzePct, setAnalyzePct] = useState(0);
   const [analyzeLabel, setAnalyzeLabel] = useState(ANALYZE_STEPS[0]);
   const [toast, setToast] = useState<ToastKind>(null);
   const [modal, setModal] = useState<ToastKind>(null);
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const result = useMemo(
-    () => loadHmFinalFixture({ companyName: companyName || "H&M", runKind: "heatmap" }),
+    () =>
+      loadHmFinalFixture({
+        companyName: companyName || "H&M",
+        runKind: "heatmap",
+      }),
     [companyName],
   );
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, chatPhase, step]);
 
   useEffect(() => {
     if (step !== "analyzing") return;
@@ -83,13 +107,97 @@ export function DemoPrototype() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  function startAnalysis(e: React.FormEvent) {
+  function openChat(prefillHm = false) {
+    if (prefillHm) {
+      setCompanyName("H&M");
+      setCompanyDraft("H&M");
+      setReportLabel(SAMPLE_REPORT);
+      setFilePicked(true);
+      setChatPhase("ready");
+      setMessages([
+        {
+          id: uid(),
+          role: "assistant",
+          text: "Merhaba — ESRS olgunluk analizine başlayalım. Analiz edilecek firmanın adını yazar mısınız?",
+        },
+        { id: uid(), role: "user", text: "H&M" },
+        {
+          id: uid(),
+          role: "assistant",
+          text: "Teşekkürler. Şimdi sürdürülebilirlik / yıllık raporunu (PDF) yükleyin veya örnek raporu kullanın.",
+        },
+        {
+          id: uid(),
+          role: "user",
+          text: `Rapor: ${SAMPLE_REPORT}`,
+        },
+        {
+          id: uid(),
+          role: "assistant",
+          text: "Hazır. Analizi başlattığınızda skor, heat map ve Sources fixture ile simüle edilecek (canlı motor değil).",
+        },
+      ]);
+    } else {
+      setCompanyName("");
+      setCompanyDraft("");
+      setReportLabel("");
+      setFilePicked(false);
+      setChatPhase("ask-company");
+      setMessages([
+        {
+          id: uid(),
+          role: "assistant",
+          text: "Merhaba — ESRS olgunluk analizine başlayalım. Analiz edilecek firmanın adını yazar mısınız?",
+        },
+      ]);
+    }
+    setStep("chat");
+  }
+
+  function submitCompany(e: React.FormEvent) {
     e.preventDefault();
+    const name = companyDraft.trim();
+    if (!name) return;
+    setCompanyName(name);
+    setMessages((prev) => [
+      ...prev,
+      { id: uid(), role: "user", text: name },
+      {
+        id: uid(),
+        role: "assistant",
+        text: "Teşekkürler. Şimdi sürdürülebilirlik / yıllık raporunu (PDF) yükleyin veya örnek raporu kullanın.",
+      },
+    ]);
+    setChatPhase("ask-report");
+  }
+
+  function attachReport(label: string) {
+    setReportLabel(label);
+    setFilePicked(true);
+    setMessages((prev) => [
+      ...prev,
+      { id: uid(), role: "user", text: `Rapor: ${label}` },
+      {
+        id: uid(),
+        role: "assistant",
+        text: "Hazır. Analizi başlattığınızda skor, heat map ve Sources fixture ile simüle edilecek (canlı motor değil).",
+      },
+    ]);
+    setChatPhase("ready");
+  }
+
+  function startAnalysis() {
     setStep("analyzing");
   }
 
   function resetDemo() {
     setStep("landing");
+    setChatPhase("ask-company");
+    setMessages([]);
+    setCompanyName("");
+    setCompanyDraft("");
+    setReportLabel("");
+    setFilePicked(false);
     setToast(null);
     setModal(null);
     setAnalyzePct(0);
@@ -126,19 +234,14 @@ export function DemoPrototype() {
             <div className="mt-8 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => setStep("upload")}
+                onClick={() => openChat(false)}
                 className="animate-fade-up-delay rounded-md bg-aqua px-6 py-3 text-sm font-semibold text-abyss transition hover:bg-aqua/90"
               >
                 Analize başla
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setCompanyName("H&M");
-                  setReportLabel("HM Group Annual & Sustainability Report 2025.pdf");
-                  setFilePicked(true);
-                  setStep("upload");
-                }}
+                onClick={() => openChat(true)}
                 className="rounded-md border border-fog/35 bg-fog/10 px-5 py-3 text-sm font-medium text-fog backdrop-blur transition hover:bg-fog/20"
               >
                 H&M demo örneği
@@ -151,92 +254,120 @@ export function DemoPrototype() {
         </section>
       )}
 
-      {step === "upload" && (
-        <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+      {step === "chat" && (
+        <section className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-2xl flex-col px-4 py-8 sm:px-6 sm:py-10">
           <button
             type="button"
             onClick={() => setStep("landing")}
-            className="mb-6 text-sm text-muted transition hover:text-lagoon"
+            className="mb-4 self-start text-sm text-muted transition hover:text-lagoon"
           >
             ← Ana ekran
           </button>
-          <div className="animate-fade-up">
-            <h2 className="font-display text-3xl text-ink sm:text-4xl">Analiz başlat</h2>
-            <p className="mt-2 text-muted">
-              Firma ve sürdürülebilirlik raporunu seçin. Bu prototipte sonuçlar H&M FINAL fixture
-              ile simüle edilir.
+
+          <div className="animate-fade-up mb-4">
+            <h2 className="font-display text-2xl text-ink sm:text-3xl">Analiz asistanı</h2>
+            <p className="mt-1 text-sm text-muted">
+              Chatbot benzeri adım · firma adı → rapor yükleme · canlı parse yok
             </p>
           </div>
 
-          <form
-            onSubmit={startAnalysis}
-            className="animate-fade-up-delay mt-8 space-y-5 border-y border-lagoon/15 py-8"
-          >
-            <div>
-              <label className="mb-1.5 block text-sm font-medium" htmlFor="company">
-                Firma adı
-              </label>
-              <input
-                id="company"
-                required
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                className="w-full rounded-md border border-lagoon/20 bg-panel px-3 py-2.5 outline-none ring-aqua/40 focus:ring-2"
-                placeholder="örn. H&M, LCW"
-              />
+          <div className="animate-fade-up-delay flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-lagoon/15 bg-panel/70 shadow-[0_12px_40px_-24px_rgba(7,18,28,0.35)]">
+            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 sm:px-5">
+              {messages.map((m) => (
+                <div
+                  key={m.id}
+                  className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                      m.role === "user"
+                        ? "rounded-br-md bg-lagoon text-fog"
+                        : "rounded-bl-md bg-fog text-ink ring-1 ring-lagoon/10"
+                    }`}
+                  >
+                    {m.role === "assistant" && (
+                      <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-aqua">
+                        Asistan
+                      </span>
+                    )}
+                    {m.text}
+                  </div>
+                </div>
+              ))}
+              <div ref={chatEndRef} />
             </div>
 
-            <div>
-              <label className="mb-1.5 block text-sm font-medium" htmlFor="report">
-                Rapor / PDF
-              </label>
-              <label
-                htmlFor="report"
-                className="flex cursor-pointer flex-col items-start gap-2 rounded-md border border-dashed border-lagoon/30 bg-panel/80 px-4 py-6 transition hover:border-aqua/50 hover:bg-panel"
-              >
-                <span className="text-sm font-medium text-lagoon">
-                  {filePicked ? "Dosya seçildi (simüle)" : "Dosya seç veya sürükle"}
-                </span>
-                <span className="text-xs text-muted">{reportLabel}</span>
-                <input
-                  id="report"
-                  type="file"
-                  accept=".pdf,.txt,application/pdf"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) {
-                      setReportLabel(f.name);
-                      setFilePicked(true);
-                    }
-                  }}
-                />
-              </label>
-              <p className="mt-2 text-xs text-muted">
-                Gerçek parse yok — yükleme yalnızca UI akışını göstermek içindir.
-              </p>
-            </div>
+            <div className="border-t border-lagoon/10 bg-fog/80 px-4 py-3 sm:px-5">
+              {chatPhase === "ask-company" && (
+                <form onSubmit={submitCompany} className="flex flex-wrap gap-2">
+                  <input
+                    autoFocus
+                    value={companyDraft}
+                    onChange={(e) => setCompanyDraft(e.target.value)}
+                    placeholder="Firma adı (örn. H&M, LCW)"
+                    className="min-w-0 flex-1 rounded-lg border border-lagoon/20 bg-white px-3 py-2.5 text-sm outline-none ring-aqua/40 focus:ring-2"
+                    aria-label="Firma adı"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-lagoon px-4 py-2.5 text-sm font-semibold text-fog hover:bg-lagoon/90"
+                  >
+                    Gönder
+                  </button>
+                </form>
+              )}
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="submit"
-                className="rounded-md bg-lagoon px-5 py-2.5 text-sm font-semibold text-fog transition hover:bg-lagoon/90"
-              >
-                Analizi başlat
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setCompanyName("H&M");
-                  setReportLabel("HM Group Annual & Sustainability Report 2025.pdf");
-                  setFilePicked(true);
-                }}
-                className="rounded-md border border-lagoon/20 px-4 py-2.5 text-sm font-medium text-lagoon hover:bg-panel"
-              >
-                Fixture doldur
-              </button>
+              {chatPhase === "ask-report" && (
+                <div className="space-y-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".pdf,.txt,application/pdf"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) attachReport(f.name);
+                    }}
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="rounded-lg bg-lagoon px-4 py-2.5 text-sm font-semibold text-fog hover:bg-lagoon/90"
+                    >
+                      Rapor yükle (PDF)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => attachReport(SAMPLE_REPORT)}
+                      className="rounded-lg border border-lagoon/25 bg-white px-4 py-2.5 text-sm font-medium text-lagoon hover:bg-panel"
+                    >
+                      Örnek rapor kullan
+                    </button>
+                  </div>
+                  <p className="text-xs text-muted">
+                    Yükleme yalnızca UI — gerçek parse / LLM yok.
+                  </p>
+                </div>
+              )}
+
+              {chatPhase === "ready" && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={startAnalysis}
+                    className="rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-abyss hover:bg-aqua/90"
+                  >
+                    Analizi başlat
+                  </button>
+                  <p className="text-xs text-muted">
+                    {companyName}
+                    {filePicked ? ` · ${reportLabel}` : ""}
+                  </p>
+                </div>
+              )}
             </div>
-          </form>
+          </div>
         </section>
       )}
 
