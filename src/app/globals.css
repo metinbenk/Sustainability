@@ -3,13 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0f1c2e;
-  --spruce: #1a4d3e;
-  --moss: #2f6b55;
-  --sand: #e8e2d6;
-  --mist: #f3f0ea;
-  --clay: #b85c38;
-  --slate: #5a6a7a;
+  --abyss: #07121c;
+  --lagoon: #0c4a4e;
+  --aqua: #2bb8a8;
+  --fog: #e8eef1;
+  --panel: #f5f8fa;
+  --ink: #0b1a22;
+  --muted: #2f414d; /* darker for readable body on fog/panel */
+  --amber: #d4a017;
+  /* legacy MVP tokens (mapped to cool palette) */
+  --spruce: #0c4a4e;
+  --moss: #1a6b68;
+  --sand: #dce4e8;
+  --mist: #eef3f5;
+  --clay: #c45d4a;
+  --slate: #2f414d;
 }
 
 html,
@@ -19,16 +27,43 @@ body {
 
 body {
   color: var(--ink);
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(47, 107, 85, 0.18), transparent 55%),
-    radial-gradient(900px 500px at 90% 0%, rgba(184, 92, 56, 0.12), transparent 50%),
-    linear-gradient(180deg, #f7f4ef 0%, #ebe6dc 45%, #e4ddd2 100%);
+  background: var(--fog);
 }
 
-@keyframes rise-in {
+.demo-atmosphere {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(43, 184, 168, 0.22), transparent 58%),
+    radial-gradient(700px 480px at 92% 8%, rgba(12, 74, 78, 0.18), transparent 52%),
+    radial-gradient(600px 400px at 50% 100%, rgba(212, 160, 23, 0.08), transparent 55%),
+    linear-gradient(165deg, #eef3f5 0%, #e2eaee 42%, #d5e0e4 100%);
+}
+
+.demo-hero-plane {
+  /* Full-bleed dark field — no bottom clip under copy (contrast fix) */
+  background:
+    linear-gradient(165deg, #07121c 0%, #0a2f38 38%, #0c4a4e 72%, #0a5f58 100%);
+}
+
+.demo-hero-plane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 70% 35%, rgba(43, 184, 168, 0.35), transparent 60%),
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 14px,
+      rgba(232, 238, 241, 0.04) 14px,
+      rgba(232, 238, 241, 0.04) 15px
+    );
+  animation: drift-glow 9s ease-in-out infinite alternate;
+}
+
+@keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -46,14 +81,61 @@ body {
   }
 }
 
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes drift-glow {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-1.5%, 1%, 0) scale(1.03);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.7s ease-out 0.12s both;
+}
+
 .animate-rise {
-  animation: rise-in 0.55s ease-out both;
+  animation: fade-up 0.55s ease-out both;
 }
 
 .animate-rise-delay {
-  animation: rise-in 0.65s ease-out 0.12s both;
+  animation: fade-up 0.65s ease-out 0.12s both;
 }
 
 .animate-pulse-soft {
   animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-pulse-soft,
+  .animate-pulse-dot,
+  .demo-hero-plane::after {
+    animation: none !important;
+  }
 }

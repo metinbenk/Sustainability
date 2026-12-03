@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Syne, Sora } from "next/font/google";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Syne({
   subsets: ["latin"],
   variable: "--font-display",
 });
 
-const sans = Source_Sans_3({
+const sans = Sora({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
-  title: "ESG Olgunluk Analizi — GO-153",
+  title: "ESRS ESG Olgunluk — Görsel Prototip",
   description:
-    "ESRS olgunluk modeli gömülü MVP: PDF → Analiz → skor özeti, heat map, Sources, Excel export.",
+    "İş birimi demosu: görsel tıklanabilir ESRS olgunluk akışı (canlı motor değil). GO-153 / TY-149336.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
