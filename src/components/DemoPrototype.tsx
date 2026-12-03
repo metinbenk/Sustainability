@@ -220,15 +220,16 @@ export function DemoPrototype() {
       {step === "landing" && (
         <section className="relative isolate min-h-[calc(100vh-3rem)] overflow-hidden">
           <div className="demo-hero-plane absolute inset-0 -z-10 min-h-full" aria-hidden />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-abyss/40 to-transparent" aria-hidden />
           <div className="relative mx-auto flex min-h-[calc(100vh-3rem)] max-w-6xl flex-col justify-end px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
             <div className="animate-fade-up relative max-w-3xl">
-              <p className="font-display text-5xl font-semibold tracking-tight text-white sm:text-7xl md:text-8xl">
+              <p className="font-display text-5xl font-semibold tracking-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] sm:text-7xl md:text-8xl">
                 ESRS
               </p>
-              <h1 className="mt-1 font-display text-3xl font-medium leading-[1.05] text-white sm:text-5xl">
+              <h1 className="mt-1 font-display text-3xl font-medium leading-[1.05] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] sm:text-5xl">
                 ESG olgunluk
               </h1>
-              <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-white/95 sm:text-xl">
+              <p className="mt-6 max-w-xl text-lg font-semibold leading-relaxed text-white sm:text-xl [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
                 Tedarikçi ve iştirak raporlarından ölçülebilir ESRS olgunluk skoru — Policy, Action,
                 Metric, Target harmanı ile.
               </p>
@@ -243,13 +244,13 @@ export function DemoPrototype() {
                 <button
                   type="button"
                   onClick={() => openChat(true)}
-                  className="rounded-md border border-white/55 bg-white/15 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25 sm:text-base"
+                  className="rounded-md border-2 border-white bg-white/20 px-5 py-3.5 text-sm font-semibold text-white shadow-sm backdrop-blur transition hover:bg-white/30 sm:text-base"
                 >
                   H&M demo örneği
                 </button>
               </div>
             </div>
-            <p className="mt-10 max-w-2xl text-sm font-medium text-white/85 sm:text-base">
+            <p className="mt-10 max-w-2xl text-base font-semibold text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]">
               Marka yüzeyi · chatbot benzeri tek akış · Q4 hedef yetenekler görsel olarak
             </p>
           </div>

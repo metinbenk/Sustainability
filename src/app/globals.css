@@ -39,11 +39,9 @@ body {
 }
 
 .demo-hero-plane {
-  /* Full-bleed dark field so light brand copy never sits on fog gray */
+  /* Full-bleed dark field — no bottom clip under copy (contrast fix) */
   background:
-    linear-gradient(180deg, rgba(7, 18, 28, 0.35) 0%, transparent 32%),
-    linear-gradient(105deg, #07121c 0%, #0c3540 42%, #0a5a58 78%, #0e6860 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    linear-gradient(165deg, #07121c 0%, #0a2f38 38%, #0c4a4e 72%, #0a5f58 100%);
 }
 
 .demo-hero-plane::after {
